@@ -1,0 +1,12 @@
+WAGENEST V3.1 FIX - ANDROID GITHUB PAGES
+
+IMPORTANT: Upload the FILES INSIDE this ZIP directly into the ROOT of your GitHub repository, not a folder containing the files.
+
+1. In GitHub, open the repository > Add file > Upload files.
+2. Upload index.html, app.js, core.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, icon.svg together.
+3. Commit. Settings > Pages > Deploy from branch > main > /(root).
+4. Open https://YOURNAME.github.io/YOURREPO/ in Chrome Incognito to bypass an old service worker.
+5. Tap Add Shift and Settings. If the app cannot start, a red error banner should show the reason. Send a screenshot of it.
+6. DO NOT delete browser storage or uninstall an existing app if you have shifts saved; export a backup first.
+
+This release adds error reporting, script load diagnostics, a safer random ID fallback, and cache-version changes. It is not yet a certified commercial release.
