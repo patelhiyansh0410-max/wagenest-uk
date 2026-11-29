@@ -1,0 +1,12 @@
+WAGENEST UK V3.2 RELEASE GATES
+[ ] Back up existing shifts before deploying
+[ ] Verify form invalid inputs: blank date, zero rate, break longer than shift, overtime longer than paid hours, invalid break start
+[ ] Verify all six prior calculation and backup scenarios on phone
+[ ] Verify privacy.html and support.html load online and offline
+[ ] Verify public GitHub issue reporting route works, or supply an alternative contact
+[ ] Verify app update does not delete previous saved shifts
+[ ] Check accessibility with Android TalkBack and large text
+[ ] Check offline load after updating
+[ ] Test daylight-saving boundary and employer-specific pay assumptions before relying on results
+[ ] Get 5-10 external beta testers and fix serious issues
+[ ] Check project name/trademark and UK visa conditions before monetising

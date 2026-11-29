@@ -1,12 +1,9 @@
-WAGENEST V3.1 FIX - ANDROID GITHUB PAGES
+WAGENEST UK V3.2 - SAFE GITHUB PAGES UPDATE
 
-IMPORTANT: Upload the FILES INSIDE this ZIP directly into the ROOT of your GitHub repository, not a folder containing the files.
-
-1. In GitHub, open the repository > Add file > Upload files.
-2. Upload index.html, app.js, core.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, icon.svg together.
-3. Commit. Settings > Pages > Deploy from branch > main > /(root).
-4. Open https://YOURNAME.github.io/YOURREPO/ in Chrome Incognito to bypass an old service worker.
-5. Tap Add Shift and Settings. If the app cannot start, a red error banner should show the reason. Send a screenshot of it.
-6. DO NOT delete browser storage or uninstall an existing app if you have shifts saved; export a backup first.
-
-This release adds error reporting, script load diagnostics, a safer random ID fallback, and cache-version changes. It is not yet a certified commercial release.
+1. BEFORE UPLOADING: open the current WageNest app and download a fresh JSON backup from Settings. Keep the backup outside the browser.
+2. In GitHub, open patelhiyansh0410-max/wagenest-uk and use Add file > Upload files. Upload ALL files from this ZIP to the repository ROOT (not a nested folder). Replace files with matching names. Commit changes.
+3. Settings > Pages should remain main / (root). Wait for GitHub Pages to deploy.
+4. Visit https://patelhiyansh0410-max.github.io/wagenest-uk/ and refresh. The app should say V3.2 in the footer.
+5. Test: existing shifts remain, save and edit a fictional shift, backup/restore, payslip check, offline load, invalid break duration displays field error, privacy/support links work.
+6. If an update fails: restore previous working files using GitHub commit history; do not clear browser data.
+7. Public beta remains conditional on completing real-device regression, privacy/support link verification and additional user testing.
