@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const source=fs.readFileSync(__dirname+'/app.js','utf8');
+const condition='duration>0&&Number.isInteger(breakM)&&breakM>=0&&breakM<duration&&ot>duration-breakM';
+assert(source.includes(condition),'Expected corrected overtime validation condition in app.js');
+const isOvertimeInvalid=new Function('duration','breakM','ot',`return ${condition};`);
+assert.strictEqual(isOvertimeInvalid(60,90,0),false,'Invalid break must not trigger overtime error');
+assert.strictEqual(isOvertimeInvalid(60,30,31),true,'Excessive overtime must trigger error');
+assert.strictEqual(isOvertimeInvalid(60,30,30),false,'Overtime equal to paid minutes is valid');
+assert.strictEqual(isOvertimeInvalid(60,-1,0),false,'Invalid negative break must not trigger overtime error');
+assert.strictEqual(isOvertimeInvalid(60,60,0),false,'Break equal to duration must not trigger overtime error');
+console.log('PASS: BUG-001 validation regression predicate (5 cases)');

@@ -1,0 +1,12 @@
+WageNest UK V3.3 BUG-001 regression test
+
+1. Add shift 09:00-10:00, break 90 minutes, overtime 0.
+   Expected: only break field is marked invalid; shift is NOT saved.
+2. Change break to 30, overtime 31.
+   Expected: only overtime is marked invalid; shift is NOT saved.
+3. Change overtime to 30.
+   Expected: shift can save, 30 paid minutes, all overtime.
+4. Verify four original shifts are still present BEFORE creating any test record.
+5. Download a JSON backup before deployment. Test V3.3 update online/offline.
+
+Note: No user data is included in this package.
