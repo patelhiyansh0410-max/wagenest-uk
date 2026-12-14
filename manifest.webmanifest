@@ -21,5 +21,22 @@
       "purpose": "any"
     }
   ],
-  "id": "./index.html"
+  "id": "./index.html",
+  "orientation": "any",
+  "screenshots": [
+    {
+      "src": "./screenshot-history.png",
+      "sizes": "691x1400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Shift history with sample records"
+    },
+    {
+      "src": "./screenshot-payslip.png",
+      "sizes": "691x1400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Estimated gross pay with sample records"
+    }
+  ]
 }
