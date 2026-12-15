@@ -1,0 +1,8 @@
+RELEASE BLOCKERS - PRIVATE DRAFT ONLY
+- Confirm genuine publisher and private support email (do not invent either).
+- Verify lawful basis, retention, hosting and email providers, transfer safeguards and ICO fee requirement.
+- Review Terms of Use and notices for UK consumer-law fairness; no absolute immunity.
+- Confirm immigration conditions and the lawful nature of all business work before operating it.
+- Review trademarks, source/image licensing, Android package permissions, network flows, signing and Play data safety.
+- Test acknowledgement, existing data, legacy clock-change warnings, backups, navigation, offline cache and accessibility on actual Android devices.
+- Obtain qualified legal review and confirm public hosting arrangements before public launch.

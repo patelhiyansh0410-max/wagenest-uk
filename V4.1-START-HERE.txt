@@ -1,0 +1,12 @@
+WageNest UK V4.1 revision 1 - PRIVATE LEGAL REVIEW CANDIDATE
+Not approved for public deployment or Play Store submission. No signed APK/AAB is included.
+
+Changes: terms acknowledgement stored locally, accessible history/export/deletion before acknowledgement, revised privacy/security notices, conservative rejection of new UK clock-change shifts and duplicates, warnings for restored legacy clock-change shifts, null break-start roundtrip fix, consistent cache revision and versioned assets. Existing storage keys and V2/V3 JSON format retained. No V5 earnings/payment-tracking features added.
+
+Before public deployment: confirm actual legal publisher and monitored private support email; document lawful basis, retention, recipients, transfers and provider arrangements; check ICO fee, immigration permission, trademark and software licences, hosting terms, Android permissions and Play data safety; obtain qualified legal review. No terms can remove all liability. Do not publish placeholders.
+
+Testing: back up your four existing records. Test on a separate private test environment with fictional records first; don't replace the public GitHub site until the legal review is completed. If deploying a reviewed version, keep a previous commit for rollback and preserve the website origin and package ID. Never share the signing key or passwords. Use the existing signing setup and a higher Android version code if a bundle has already been uploaded. Verify Digital Asset Links at the origin root, target API and actual Android data flows. Test on a phone before Play submission.
+
+Expected regression: four sample records = GBP 437.50, 34 hours. Enter pay period 1-30 Nov 2026 and GBP 420 gross payslip, difference -GBP 17.50. Verify acknowledgement persistence, backup/restore, offline pages, BUG-001, and rejection of 24 Oct 2026 22:00 to 06:00. Existing/imported clock-change entries are not removed; their totals are flagged for manual review. Breaks without a specified start now consistently default to mid-shift; per-date allocation for affected legacy records may differ. Full DST elapsed-time support is not implemented.
+
+Automated checks: node test-core.js; node test-v3.js; node test-bug001.js; node test-v4.js; node test-v41.js. Browser automation could not run due to environment navigation restrictions; real device tests remain outstanding.

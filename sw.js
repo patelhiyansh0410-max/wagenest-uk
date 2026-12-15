@@ -1,5 +1,5 @@
-const CACHE='wagenest-v4-0';
-const ASSETS=['./','./index.html','./core.js?v=4.0','./app.js?v=4.0','./manifest.webmanifest?v=4.0','./icon-192.png?v=4.0','./icon-512.png?v=4.0','./privacy.html','./support.html','./release-notes.html'];
+const CACHE='wagenest-v4-1-r1';
+const ASSETS=['./','./index.html','./core.js?v=4.1.1','./app.js?v=4.1.1','./manifest.webmanifest?v=4.1.1','./icon-192.png?v=4.1.1','./icon-512.png?v=4.1.1','./terms.html','./privacy.html','./support.html','./release-notes.html'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('wagenest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);if(e.request.mode!=='navigate'){const hit=await c.match(e.request);if(hit)return hit;}try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r;}catch(_){return await c.match(e.request)|| (e.request.mode==='navigate'&&u.pathname===new URL('./',self.location.href).pathname?await c.match('./'):null)||Response.error();}})());});

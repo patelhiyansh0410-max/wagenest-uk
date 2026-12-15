@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),C=require('./core.js');
+const r={id:'a',date:'2026-03-28',start:'22:00',end:'06:00',breakMinutes:30,rate:12.5,overtimeMinutes:0,multiplier:1.5,breakStart:null};
+assert.equal(C.normalize(C.normalize(r)).breakStart,null);
+assert.equal(C.clockChangeRisk(r),true);
+assert.equal(C.clockChangeRisk({...r,date:'2026-10-24'}),true);
+assert.equal(C.clockChangeRisk({...r,date:'2027-03-27'}),true);
+assert.equal(C.clockChangeRisk({...r,date:'2026-03-29',start:'09:00',end:'17:00'}),false);
+assert.equal(C.clockChangeRisk({...r,date:'2026-11-28'}),false);
+assert.equal(C.clockChangeRisk({...r,date:'2026-10-25',start:'01:30',end:'09:00'}),true);
+assert.equal(C.clockChangeRisk({...r,date:'2026-10-25',start:'02:00',end:'09:00'}),false);
+assert.equal(C.restore(C.backup([r],{})).shifts[0].breakStart,null);
+const sample=[{...r,id:'1',date:'2026-11-28',start:'09:00',end:'18:00'}, {...r,id:'2',date:'2026-11-28'}, {...r,id:'3',date:'2026-11-28',start:'09:00',end:'19:00',overtimeMinutes:120}, {...r,id:'4',date:'2026-11-29',start:'09:00',end:'18:00'}];
+assert.deepEqual(C.period(sample,'2026-11-01','2026-11-30'),{payCents:43750,paidMinutes:2040});
+console.log('PASS: clock-change guard, null break roundtrip and four-record regression');
